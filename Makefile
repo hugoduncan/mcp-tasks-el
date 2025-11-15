@@ -104,7 +104,7 @@ lint:
 
 lint-package:
 	$(EMACS) -Q --batch -L $(PKG_DIR) \
-	  --eval "(condition-case nil \n\t             (progn \n\t               (require 'package-lint) \n\t               (setq package-lint-batch-fail-on-warn t \n\t                     command-line-args-left (directory-files \"$(PKG_DIR)\" t \"\\.el$$\")) \n\t               (package-lint-batch-and-exit)) \n\t           (error (princ \"package-lint not available; install it with M-x package-install RET package-lint RET\\n\") (kill-emacs 0)))"
+	  --eval "(condition-case nil (progn (require 'package-lint) (setq package-lint-batch-fail-on-warn t command-line-args-left (directory-files \"$(PKG_DIR)\" t \"\\.el$$\")) (package-lint-batch-and-exit)) (error (princ \"package-lint not available; install it with M-x package-install RET package-lint RET\\n\") (kill-emacs 0)))"
 
 lint-all: lint lint-package
 

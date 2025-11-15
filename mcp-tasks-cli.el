@@ -48,17 +48,17 @@ Recursively processes nested structures."
 
 ;;; Error handling helpers
 
-(defun mcp-tasks-cli--categorize-error (stderr exit-code)
+(defun mcp-tasks-cli--categorize-error (stderr _exit-code)
   "Categorize error based on STDERR content and EXIT-CODE.
 Returns a symbol indicating the error category:
-  'not-found         - mcp-tasks directory not found
-  'executable-missing - CLI executable not found
-  'task-not-found    - Referenced task does not exist
-  'parent-not-found  - Referenced parent task does not exist
-  'category-invalid  - Referenced category is invalid
-  'permission-denied - Permission error accessing files
-  'parse-error       - Error parsing task files
-  'unknown           - Unrecognized error"
+  \\='not-found         - mcp-tasks directory not found
+  \\='executable-missing - CLI executable not found
+  \\='task-not-found    - Referenced task does not exist
+  \\='parent-not-found  - Referenced parent task does not exist
+  \\='category-invalid  - Referenced category is invalid
+  \\='permission-denied - Permission error accessing files
+  \\='parse-error       - Error parsing task files
+  \\='unknown           - Unrecognized error"
   (cond
    ((string-match-p "No .mcp-tasks directory found\\|tasks directory not found" stderr)
     'not-found)
@@ -74,7 +74,7 @@ Returns a symbol indicating the error category:
     'parse-error)
    (t 'unknown)))
 
-(defun mcp-tasks-cli--suggest-resolution (error-category stderr)
+(defun mcp-tasks-cli--suggest-resolution (error-category _stderr)
   "Provide resolution suggestion based on ERROR-CATEGORY and STDERR.
 Returns a string with actionable advice for the user."
   (pcase error-category
